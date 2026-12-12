@@ -26,6 +26,7 @@ return (new PhpCsFixer\Config())
         '@Symfony' => true,
         '@Symfony:risky' => true,
         'strict_param' => true,
+        'declare_strict_types' => true,
         'header_comment' => ['header' => $licence],
     ])
 ;

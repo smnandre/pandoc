@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the smnandre/pandoc package.
  *
@@ -72,7 +74,7 @@ enum Format: string
     /**
      * Format metadata - all the data-driven logic.
      *
-     * @const array<string, array{
+     * @var array<string, array{
      *     ext: string, // Common file extension
      *     desc: string, // Human-readable description
      *     toc: bool, // Supports table of contents
@@ -138,7 +140,7 @@ enum Format: string
     /**
      * Map of common file extensions to format values.
      *
-     * @const array<string, string>
+     * @var array<string, string>
      */
     private const array EXTENSION_MAP = [
         'md' => 'markdown',
@@ -236,7 +238,7 @@ enum Format: string
      */
     public static function inputFormats(): array
     {
-        return array_filter(self::cases(), fn ($format) => $format->isInputFormat());
+        return array_filter(self::cases(), static fn ($format) => $format->isInputFormat());
     }
 
     /**

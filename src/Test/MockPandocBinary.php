@@ -239,13 +239,13 @@ final class MockPandocBinary implements BinaryInterface
 
         $html = preg_replace('/\*\*([^*]+)\*\*/', '<strong>$1</strong>', $html) ?? $html;
 
-        $html = preg_replace_callback('/^# (.+)$/m', function ($matches) {
+        $html = preg_replace_callback('/^# (.+)$/m', static function ($matches) {
             $id = strtolower(str_replace([' ', '.', '!', '?'], ['-', '', '', ''], $matches[1]));
 
             return '<h1 id="'.$id.'">'.$matches[1].'</h1>';
         }, $html) ?? $html;
 
-        $html = preg_replace_callback('/^## (.+)$/m', function ($matches) {
+        $html = preg_replace_callback('/^## (.+)$/m', static function ($matches) {
             $id = strtolower(str_replace([' ', '.', '!', '?'], ['-', '', '', ''], $matches[1]));
 
             return '<h2 id="'.$id.'">'.$matches[1].'</h2>';
